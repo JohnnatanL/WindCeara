@@ -48,7 +48,7 @@ st.set_page_config(
 # ----------------------------------------------------------------------------
 # Dados (Open-Meteo)
 # ----------------------------------------------------------------------------
-@st.cache_data(ttl=1800, show_spinner="Buscando previsão na Open-Meteo…")
+@st.cache_data(ttl=600, show_spinner="Buscando previsão na Open-Meteo…")
 def carregar_previsao(lat: float, lon: float) -> pd.DataFrame:
     r = requests.get(
         "https://api.open-meteo.com/v1/forecast",
@@ -76,7 +76,7 @@ def carregar_previsao(lat: float, lon: float) -> pd.DataFrame:
     return df
 
 
-@st.cache_data(ttl=1800, show_spinner=False)
+@st.cache_data(ttl=600, show_spinner=False)
 def carregar_ondas(lat: float, lon: float) -> pd.DataFrame | None:
     try:
         r = requests.get(
@@ -289,7 +289,7 @@ with col_spot:
 spot = SPOTS[nome_spot]
 st.caption(f"Previsão de vento — {spot['desc']} "
            f"({spot['lat']}, {spot['lon']}) · dados Open-Meteo, "
-           f"atualização a cada 30 min")
+           f"atualização a cada 10 min")
 
 try:
     df = carregar_previsao(spot["lat"], spot["lon"])
